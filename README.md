@@ -153,8 +153,8 @@ A continuación se muestra la correcta jerarquía y estado de las políticas con
 ![Registro del Trafico](images/log_traffic.jpg)
 
 📌 Conclusiones del Laboratorio 1:
-* **Control Perimetral: El uso de las políticas NGFW segmentó exitosamente la red, impidiendo la comunicación directa no deseada entre la zona de usuarios y la zona de servidores.
-* **Seguridad DMZ: Al utilizar una IP Virtual (VIP), se expone únicamente el puerto específico necesario (TCP 80) hacia internet, ocultando por completo el direccionamiento IP real de la infraestructura interna de ataques de escaneo.
+* **Control Perimetral:** El uso de las políticas NGFW segmentó exitosamente la red, impidiendo la comunicación directa no deseada entre la zona de usuarios y la zona de servidores.
+* **Seguridad DMZ:** Al utilizar una IP Virtual (VIP), se expone únicamente el puerto específico necesario (TCP 80) hacia internet, ocultando por completo el direccionamiento IP real de la infraestructura interna de ataques de escaneo.
 
 ---
 
@@ -280,7 +280,7 @@ Se eliminó la antigua ruta estática hacia el `port1`. En su lugar, se creó un
 
 ---
 
-### 📊 Monitoreo de los enlaces y cambio automático en caso de fallas
+### 📊 Monitoreo de enlaces y Conmutación automatica:
 
 Para garantizar la continuidad de la operación y evitar que se degrade el servicio, se configura el motor de medición de FortiOS para evaluar en tiempo real la calidad de ambos enlaces WAN.
 * **Prueba de conexión (SLA_Google_DNS):** FortiGate calcula continuamente métricas criticas de red: latencia, jitter, packet loss (señales de prueba) al servidor de Google (8.8.8.8) a través de ambos puertos. Esto le permite tomar decisiones que protejan la continuidad de la red.
@@ -308,5 +308,5 @@ La regla perimetral se reconstruyó en la sección *Firewall Policy*, enlazando 
 
 ### 📌 Conclusiones del Laboratorio 4
 
-* **Seguridad independiente de los cables:** Al vincular las políticas NGFW y los perfiles de inspección de capa 7 directamente a la zona virtual 'virtual-wan-link' en lugar de interfaces físicas virtuales, la arquitectura de seguridad se vuelve independiente de los proveedores de acceso. Esto permite escalar, reemplazar o agregar nuevos enlaces WAN sin necesidad de añadir o duplicar nuevas reglas de filtrado perimetral.
+* **Seguridad independiente de los cables:** Al vincular las políticas NGFW y los perfiles de inspección de capa 7 directamente a la zona virtual 'virtual-wan-link' en lugar de interfaces físicas individuales, la arquitectura de seguridad se vuelve independiente de los proveedores de acceso. Esto permite escalar, reemplazar o agregar nuevos enlaces WAN sin necesidad de añadir o duplicar nuevas reglas de filtrado perimetral.
 * **Continuidad Operativa:** La integración de 'Performance SLAs' con cambio automatico basada en las metricas de latencia y perdida de paquetes elimina los puntos de fallo en la salida a Internet. En entornos de sucursales remotas (SOHO), esta arquitectura asegura la disponibilidad del servicio de forma ininterrumpida ante eventuales fallas del ISP principal.
