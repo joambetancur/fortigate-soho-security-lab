@@ -282,9 +282,9 @@ Se eliminó la antigua ruta estática hacia el `port1`. En su lugar, se creó un
 
 ### 📊 Monitoreo de los enlaces y cambio automático en caso de fallas
 
-Para estar seguros de que el Internet nunca falle, se puso al FortiGate a revisar las dos conexiones todo el tiempo:
-* **Prueba de conexión (SLA_Google_DNS):** El firewall se la pasa mandándole "pings" (señales de prueba) al servidor de Google (8.8.8.8) a través de ambos puertos. Así mide en tiempo real qué tan rápido responden y si se están perdiendo datos en el camino.
-* **Regla de cambio automático (SD-WAN Rule):** Creamos una regla que dice que la prioridad número uno siempre la va a tener el port1 (nuestro Internet principal). Mientras esa conexión esté sana y responda bien las pruebas, toda la red de los usuarios (port2) saldrá por ahí. Pero, si el Internet principal se cae por completo o se pone muy inestable, el FortiGate pasa todo el tráfico al port3 (el Internet de respaldo) de forma automática. De esta manera, los usuarios no se enteran del daño y nunca se quedan sin señal.
+Para garantizar la continuidad de la operación y evitar que se degrade el servicio, se configura el motor de medición de FortiOS para evaluar en tiempo real la calidad de ambos enlaces WAN.
+* **Prueba de conexión (SLA_Google_DNS):** FortiGate calcula continuamente métricas criticas de red: latencia, jitter, packet loss (señales de prueba) al servidor de Google (8.8.8.8) a través de ambos puertos. Esto le permite tomar decisiones que protejan la continuidad de la red.
+* **Política de enrutamiento dinámica (SD-WAN Rule):** Se define una regla de prioridad estática, asignando el primer lugar de preferencia a 'port1' (ISP principal) sobre 'port3' (ISP de respaldo). Mientras 'port1' cumpla con los limites definidos en el SLA todo el trafico proveniente de 'port2' (LAN) se enruta por esta interfaz. Ante una caída física o degradación del enlace principal, el motor SD-WAN ejecuta un "failover" automático inmediato hacia 'port3', para preservar las sesiones activas.
 
 ---
 
@@ -308,5 +308,5 @@ La regla perimetral se reconstruyó en la sección *Firewall Policy*, enlazando 
 
 ### 📌 Conclusiones del Laboratorio 4
 
-* **Seguridad independiente de los cables:** Al conectar nuestras reglas de seguridad (como el filtro web y el antivirus) directamente a la zona de SD-WAN y no a un puerto físico, logramos que la seguridad no dependa de los proveedores. Si el día de mañana la empresa cambia de operador de Internet o contrata uno nuevo, no tenemos que volver a programar ninguna política de seguridad desde cero; el firewall sigue protegiendo todo automáticamente.
-* **Internet garantizado para los usuarios:** Configurar este cambio automático basado en pruebas de "ping" reales asegura que la red nunca se quede incomunicada. Para entornos de teletrabajo o pequeñas oficinas, esto es un salvavidas, porque si el Internet principal falla, el equipo salta al de respaldo tan rápido que los usuarios ni se dan cuenta y pueden seguir trabajando sin interrupciones.
+* **Seguridad independiente de los cables:** Al vincular las políticas NGFW y los perfiles de inspección de capa 7 directamente a la zona virtual 'virtual-wan-link' en lugar de interfaces físicas virtuales, la arquitectura de seguridad se vuelve independiente de los proveedores de acceso. Esto permite escalar, reemplazar o agregar nuevos enlaces WAN sin necesidad de añadir o duplicar nuevas reglas de filtrado perimetral.
+* **Continuidad Operativa:** La integración de 'Performance SLAs' con cambio automatico basada en las metricas de latencia y perdida de paquetes elimina los puntos de fallo en la salida a Internet. En entornos de sucursales remotas (SOHO), esta arquitectura asegura la disponibilidad del servicio de forma ininterrumpida ante eventuales fallas del ISP principal.
